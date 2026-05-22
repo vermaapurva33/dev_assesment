@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DevPulse — Developer analytics dashboard combining GitHub and Codeforces profiles with personalized tech news." />
+  <title>DevPulse — Developer Analytics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="/src/styles/index.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/dashboard.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header" id="main-header">
+      <div class="header__left">
+        <h1 class="header__logo"><span class="header__logo-icon">&lt;/&gt;</span> DevPulse</h1>
+      </div>
+      <div class="header__center">
+        <div class="header__search">
+          <div class="input-group" id="github-input-group">
+            <i data-lucide="github" class="input-icon"></i>
+            <input type="text" id="github-handle" class="input" placeholder="GitHub handle" autocomplete="off" spellcheck="false" />
+            <span class="input-error" id="github-error"></span>
+          </div>
+          <div class="input-group" id="cf-input-group">
+            <i data-lucide="code" class="input-icon"></i>
+            <input type="text" id="cf-handle" class="input" placeholder="Codeforces handle" autocomplete="off" spellcheck="false" />
+            <span class="input-error" id="cf-error"></span>
+          </div>
+          <button class="btn btn--primary" id="analyze-btn">
+            <i data-lucide="search" class="btn-icon"></i>
+            <span>Analyze</span>
+          </button>
+        </div>
+      </div>
+      <div class="header__right">
+        <button class="btn btn--icon" id="theme-toggle" aria-label="Toggle theme">
+          <i data-lucide="sun" id="theme-icon-light" style="display:none;"></i>
+          <i data-lucide="moon" id="theme-icon-dark"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Landing state -->
+    <section class="landing" id="landing-section">
+      <div class="landing__content">
+        <h2 class="landing__title">Analyze your developer profile</h2>
+        <p class="landing__subtitle">Enter your GitHub and Codeforces handles above to get a comprehensive developer analytics report with insights you can't find on either platform alone.</p>
+        <div class="landing__features">
+          <div class="feature-card">
+            <i data-lucide="git-branch"></i>
+            <h3>Cross-Repo Analytics</h3>
+            <p>Aggregated language stats, repo health audit, and work patterns across all your repositories.</p>
+          </div>
+          <div class="feature-card">
+            <i data-lucide="target"></i>
+            <h3>Skill Assessment</h3>
+            <p>Topic-wise weakness detection, difficulty progression, and a combined DevPulse score.</p>
+          </div>
+          <div class="feature-card">
+            <i data-lucide="newspaper"></i>
+            <h3>Personalized News</h3>
+            <p>Tech articles from Dev.to and HackerNews filtered by your detected tech stack.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard (hidden until search) -->
+    <main class="dashboard" id="dashboard-section" style="display:none;">
+      <!-- Score Panel -->
+      <section class="panel panel--score" id="score-panel">
+        <div class="panel__header">
+          <h2 class="panel__title"><i data-lucide="activity"></i> DevPulse Score</h2>
+        </div>
+        <div class="panel__body" id="score-content"></div>
+      </section>
+
+      <!-- GitHub Panel -->
+      <section class="panel panel--github" id="github-panel">
+        <div class="panel__header">
+          <h2 class="panel__title"><i data-lucide="github"></i> GitHub Analytics</h2>
+        </div>
+        <div class="panel__body" id="github-content"></div>
+      </section>
+
+      <!-- Codeforces Panel -->
+      <section class="panel panel--codeforces" id="codeforces-panel">
+        <div class="panel__header">
+          <h2 class="panel__title"><i data-lucide="code"></i> Codeforces Analytics</h2>
+        </div>
+        <div class="panel__body" id="codeforces-content"></div>
+      </section>
+
+      <!-- News Panel -->
+      <section class="panel panel--news" id="news-panel">
+        <div class="panel__header">
+          <h2 class="panel__title"><i data-lucide="newspaper"></i> Tech News Feed</h2>
+          <button class="btn btn--small" id="refresh-news-btn">
+            <i data-lucide="refresh-cw"></i> Refresh
+          </button>
+        </div>
+        <div class="panel__body" id="news-content"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>DevPulse &mdash; Built with GitHub, Codeforces, Dev.to & HackerNews APIs</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
